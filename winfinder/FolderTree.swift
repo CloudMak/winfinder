@@ -37,6 +37,12 @@ final class FolderTree {
     private var children: [String: [String]] = [:]
 
     @ObservationIgnored private let fm = FileManager.default
+    /// Whether hidden folders are listed; injectable for tests.
+    @ObservationIgnored private let showHidden: () -> Bool
+
+    init(showHidden: @escaping () -> Bool = { HiddenFiles.areShown }) {
+        self.showHidden = showHidden
+    }
 
     // MARK: Identity
 
@@ -149,7 +155,7 @@ final class FolderTree {
         let contents = (try? fm.contentsOfDirectory(
             at: URL(fileURLWithPath: path),
             includingPropertiesForKeys: keys,
-            options: HiddenFiles.listingOptions.union(.skipsPackageDescendants)
+            options: showHidden() ? [.skipsPackageDescendants] : [.skipsHiddenFiles, .skipsPackageDescendants]
         )) ?? []
         let parentURL = URL(fileURLWithPath: path)
         let folders = contents.compactMap { url -> String? in

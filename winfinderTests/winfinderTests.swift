@@ -355,7 +355,7 @@ struct FolderTreeTests {
     @Test func expandListsOnlyVisibleSubfoldersSorted() throws {
         let root = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }
-        let tree = FolderTree()
+        let tree = FolderTree(showHidden: { false })
         let roots = [FolderTree.Root(name: "R", icon: "folder", path: root.path)]
 
         tree.expand(tree.rows(for: roots)[0])
@@ -369,7 +369,7 @@ struct FolderTreeTests {
     @Test func revealExpandsAncestorsUnderClosestRoot() throws {
         let root = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }
-        let tree = FolderTree()
+        let tree = FolderTree(showHidden: { false })
         let inner = root.appendingPathComponent("b/inner")
         let roots = [
             FolderTree.Root(name: "Disk", icon: "internaldrive", path: "/"),
@@ -388,7 +388,7 @@ struct FolderTreeTests {
     @Test func revealShowsVisitedHiddenFolder() throws {
         let root = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }
-        let tree = FolderTree()
+        let tree = FolderTree(showHidden: { false })
         let roots = [FolderTree.Root(name: "R", icon: "folder", path: root.path)]
 
         tree.reveal(root.appendingPathComponent(".hidden/sub").path, roots: roots)
@@ -400,7 +400,7 @@ struct FolderTreeTests {
     @Test func refreshPicksUpNewFolders() throws {
         let root = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }
-        let tree = FolderTree()
+        let tree = FolderTree(showHidden: { false })
         let roots = [FolderTree.Root(name: "R", icon: "folder", path: root.path)]
         tree.expand(tree.rows(for: roots)[0])
 
@@ -502,15 +502,12 @@ struct HiddenFilesTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let roots = [FolderTree.Root(name: "R", icon: "folder", path: root.path)]
 
-        try withSetting(false) {
-            let tree = FolderTree()
-            tree.expand(tree.rows(for: roots)[0])
-            #expect(tree.rows(for: roots).map(\.name) == ["R", "visible"])
-        }
-        try withSetting(true) {
-            let tree = FolderTree()
-            tree.expand(tree.rows(for: roots)[0])
-            #expect(tree.rows(for: roots).map(\.name) == ["R", ".config", "visible"])
-        }
+        let hiding = FolderTree(showHidden: { false })
+        hiding.expand(hiding.rows(for: roots)[0])
+        #expect(hiding.rows(for: roots).map(\.name) == ["R", "visible"])
+
+        let showing = FolderTree(showHidden: { true })
+        showing.expand(showing.rows(for: roots)[0])
+        #expect(showing.rows(for: roots).map(\.name) == ["R", ".config", "visible"])
     }
 }
