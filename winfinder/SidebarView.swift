@@ -99,6 +99,10 @@ struct SidebarView: View {
         .onAppear {
             syncTree(to: model.currentPath, proxy: proxy)
         }
+        .onReceive(NotificationCenter.default.publisher(for: .hiddenFilesSettingChanged)) { _ in
+            tree.reloadAll()
+            syncTree(to: model.currentPath, proxy: proxy)
+        }
         .onKeyPress(.rightArrow) { handleTreeArrow(expand: true, rows: treeRows) }
         .onKeyPress(.leftArrow) { handleTreeArrow(expand: false, rows: treeRows) }
     }

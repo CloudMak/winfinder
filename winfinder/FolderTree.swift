@@ -96,6 +96,14 @@ final class FolderTree {
         expanded.remove(row.id)
     }
 
+    /// Re-reads every loaded folder, e.g. after "Show Hidden Files" changed.
+    func reloadAll() {
+        for path in Array(children.keys) {
+            children[path] = nil      // drop revealed hidden entries too
+            load(path)
+        }
+    }
+
     /// Re-reads a folder's subfolders if it has been loaded before.
     func refresh(_ path: String) {
         let path = Self.standardize(path)
@@ -141,11 +149,12 @@ final class FolderTree {
         let contents = (try? fm.contentsOfDirectory(
             at: URL(fileURLWithPath: path),
             includingPropertiesForKeys: keys,
-            options: [.skipsHiddenFiles, .skipsPackageDescendants]
+            options: HiddenFiles.listingOptions.union(.skipsPackageDescendants)
         )) ?? []
         let parentURL = URL(fileURLWithPath: path)
         let folders = contents.compactMap { url -> String? in
-            guard let rv = try? url.resourceValues(forKeys: Set(keys)),
+            guard !HiddenFiles.isNoise(url.lastPathComponent),
+                  let rv = try? url.resourceValues(forKeys: Set(keys)),
                   rv.isDirectory == true,
                   rv.isPackage != true,
                   rv.isSymbolicLink != true

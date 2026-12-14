@@ -118,3 +118,12 @@
 "Size All Columns to Fit" = "Ampifanaraho ny tsanganana rehetra";
 "Reset Columns" = "Averina ny tsanganana";
 "Document" = "Antontan-taratasy";
+/* Settings: Finder integration */
+"When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler." = "Raha alefa, ny folder sokafan'ny rindranasa hafa dia misokatra ao amin'ny Win Finder. Raha vonoina dia miverina amin'ny Finder.";
+"Open Finder windows in Win Finder" = "Sokafy ao amin'ny Win Finder ny varavarankelin'ny Finder";
+"Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation)." = "Misambotra ny \"Show in Finder\" avy amin'ny rindranasa toa an'i Chrome: hakatona ny varavarankely vaovao ao amin'ny Finder ary hisokatra ao amin'ny Win Finder ny folder-ny. Tazomy ny Option mba hitazomana azy ao amin'ny Finder. Mila alalana hifehezana ny Finder (System Settings → Privacy & Security → Automation).";
+
+/* Hidden files */
+"Show Hidden Files" = "Asehoy ny rakitra miafina";
+"View" = "Fijery";
+"Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu)." = "Asehoy ny rakitra sy folder manomboka amin'ny teboka ary ireo zavatra miafina hafa. Hitsin-dalana: Cmd+Shift+. (menu View).";

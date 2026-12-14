@@ -118,3 +118,12 @@
 "Size All Columns to Fit" = "调整所有列宽以适合";
 "Reset Columns" = "重置列";
 "Document" = "文稿";
+/* Settings: Finder integration */
+"When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler." = "启用后，从其他应用打开的文件夹将在 Win Finder 中打开。关闭后将恢复使用访达。";
+"Open Finder windows in Win Finder" = "在 Win Finder 中打开访达窗口";
+"Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation)." = "拦截 Chrome 等应用的“在访达中显示”：新的访达窗口会被关闭，其文件夹在 Win Finder 中打开。按住 Option 键可将窗口保留在访达中。需要控制访达的权限（系统设置 → 隐私与安全性 → 自动化）。";
+
+/* Hidden files */
+"Show Hidden Files" = "显示隐藏文件";
+"View" = "显示";
+"Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu)." = "显示名称以点开头的文件和文件夹以及其他隐藏项目。快捷键：Cmd+Shift+.（“显示”菜单）。";

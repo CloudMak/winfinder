@@ -37,6 +37,15 @@ struct ContentView: View {
             guard let path = note.object as? String else { return }
             model.pendingSelectURL = URL(fileURLWithPath: path)
         }
+        .onAppear { takeRevealRequest() }
+        .onReceive(NotificationCenter.default.publisher(for: .hiddenFilesSettingChanged)) { _ in
+            model.reload()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .revealRequestPending)) { _ in
+            // Nobody new took it: the window in front does.
+            guard model.isActiveWindow || NSApp.keyWindow == nil else { return }
+            takeRevealRequest()
+        }
         .onReceive(NotificationCenter.default.publisher(for: .navigateBack)) { _ in
             guard model.isActiveWindow else { return }
             model.navigateBack()
@@ -44,6 +53,20 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: .navigateForward)) { _ in
             guard model.isActiveWindow else { return }
             model.navigateForward()
+        }
+    }
+}
+
+extension ContentView {
+    /// Shows the folder (and selects the file) of a pending external request.
+    fileprivate func takeRevealRequest() {
+        guard let request = RevealRouter.shared.take() else { return }
+        model.navigate(to: request.path)
+        if let select = request.select {
+            // Let a just-created window's file list attach its observers first.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [model] in
+                model.pendingSelectURL = URL(fileURLWithPath: select)
+            }
         }
     }
 }
@@ -275,7 +298,7 @@ struct FileListView: View {
         guard let contents = try? FileManager.default.contentsOfDirectory(
             at: url,
             includingPropertiesForKeys: [.isDirectoryKey],
-            options: [.skipsHiddenFiles]
+            options: HiddenFiles.listingOptions
         ) else { return [] }
         return contents.compactMap { u -> String? in
             guard (try? u.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
@@ -434,6 +457,7 @@ struct FileListView: View {
                         .frame(width: columns.width(column), alignment: column.alignment)
                 }
             }
+            .opacity(item.isHidden ? 0.55 : 1)   // hidden items look dimmed, as in Explorer
             .contentShape(Rectangle())
             .onTapGesture {
                 fileListFocused = true

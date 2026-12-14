@@ -118,3 +118,12 @@
 "Size All Columns to Fit" = "Ajustar todas las columnas";
 "Reset Columns" = "Restablecer columnas";
 "Document" = "Documento";
+/* Settings: Finder integration */
+"When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler." = "Si está activado, las carpetas abiertas desde otras apps se abren en Win Finder. Al desactivarlo, Finder vuelve a ser la app predeterminada.";
+"Open Finder windows in Win Finder" = "Abrir las ventanas del Finder en Win Finder";
+"Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation)." = "Intercepta \"Mostrar en Finder\" de apps como Chrome: la nueva ventana del Finder se cierra y la carpeta se abre en Win Finder. Mantén pulsada Opción para dejarla en el Finder. Requiere permiso para controlar el Finder (Ajustes del Sistema → Privacidad y seguridad → Automatización).";
+
+/* Hidden files */
+"Show Hidden Files" = "Mostrar archivos ocultos";
+"View" = "Visualización";
+"Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu)." = "Muestra los archivos y carpetas cuyo nombre empieza por un punto y otros elementos ocultos. Atajo: Cmd+Mayús+. (menú Visualización).";
