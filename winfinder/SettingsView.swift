@@ -4,9 +4,24 @@ import CoreServices
 struct SettingsView: View {
     @AppStorage("winfinder.useAsDefaultFolderHandler")
     private var useAsDefaultHandler = false
+    @AppStorage(FinderInterceptor.enabledKey)
+    private var interceptFinderWindows = true
+    @AppStorage(HiddenFiles.key)
+    private var showHiddenFiles = false
 
     var body: some View {
         Form {
+            Section {
+                Toggle("Show Hidden Files", isOn: $showHiddenFiles)
+                    .onChange(of: showHiddenFiles) { _, shown in
+                        HiddenFiles.set(shown: shown)
+                    }
+            } header: {
+                Text("View")
+            } footer: {
+                Text("Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu).")
+                    .foregroundStyle(.secondary)
+            }
             Section {
                 Toggle("Use Win Finder as default folder handler", isOn: $useAsDefaultHandler)
                     .onChange(of: useAsDefaultHandler) { _, enabled in
@@ -15,7 +30,16 @@ struct SettingsView: View {
             } header: {
                 Text("System Integration")
             } footer: {
-                Text("When enabled, Win Finder replaces Finder when other apps call \"Reveal in Finder\". Restoring sets com.apple.finder back as the handler.")
+                Text("When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Open Finder windows in Win Finder", isOn: $interceptFinderWindows)
+                    .onChange(of: interceptFinderWindows) { _, _ in
+                        FinderInterceptor.shared.applySetting()
+                    }
+            } footer: {
+                Text("Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation).")
                     .foregroundStyle(.secondary)
             }
         }

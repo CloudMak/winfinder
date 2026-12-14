@@ -14,6 +14,8 @@ nonisolated struct FileItem: Identifiable, Sendable {
     let isDirectory: Bool
     var relativePath: String? = nil   // set during recursive search; nil = direct child
     var creationDate: Date = .distantPast
+    /// Name starts with "." or carries the hidden flag; shown dimmed.
+    var isHidden: Bool = false
 
     /// Localized file type for the "Type" column ("Folder", "PDF document"…).
     var kind: String { FileItem.kind(name: name, isDirectory: isDirectory) }
@@ -258,8 +260,8 @@ final class FileExplorerModel {
         let url = URL(fileURLWithPath: currentPath)
         guard let contents = try? fm.contentsOfDirectory(
             at: url,
-            includingPropertiesForKeys: [.contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey],
-            options: [.skipsHiddenFiles]
+            includingPropertiesForKeys: [.contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey, .isHiddenKey],
+            options: HiddenFiles.listingOptions
         ) else {
             items = []
             selection = []
@@ -267,16 +269,19 @@ final class FileExplorerModel {
             return
         }
         items = contents.compactMap { fileURL -> FileItem? in
-            guard let rv = try? fileURL.resourceValues(forKeys: [
-                .contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey
-            ]) else { return nil }
+            let name = fileURL.lastPathComponent
+            guard !HiddenFiles.isNoise(name),
+                  let rv = try? fileURL.resourceValues(forKeys: [
+                      .contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey, .isHiddenKey
+                  ]) else { return nil }
             return FileItem(
                 url: fileURL,
-                name: fileURL.lastPathComponent,
+                name: name,
                 modificationDate: rv.contentModificationDate ?? .distantPast,
                 size: Int64(rv.fileSize ?? 0),
                 isDirectory: rv.isDirectory ?? false,
-                creationDate: rv.creationDate ?? .distantPast
+                creationDate: rv.creationDate ?? .distantPast,
+                isHidden: name.hasPrefix(".") || rv.isHidden == true
             )
         }
         // Keep recursive selections only while their files still exist.
@@ -350,11 +355,11 @@ final class FileExplorerModel {
         isCancelled: () -> Bool
     ) -> (items: [FileItem], truncated: Bool) {
         let baseURL = URL(fileURLWithPath: basePath)
-        let keys: Set<URLResourceKey> = [.contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey]
+        let keys: Set<URLResourceKey> = [.contentModificationDateKey, .creationDateKey, .fileSizeKey, .isDirectoryKey, .isHiddenKey]
         guard let enumerator = FileManager().enumerator(
             at: baseURL,
             includingPropertiesForKeys: Array(keys),
-            options: [.skipsHiddenFiles]
+            options: HiddenFiles.listingOptions
         ) else { return ([], false) }
 
         let maxResults = 500
@@ -364,7 +369,7 @@ final class FileExplorerModel {
             if isCancelled() { return ([], false) }
 
             let name = fileURL.lastPathComponent
-            guard matchesSearch(name, pattern: pattern) else { continue }
+            guard !HiddenFiles.isNoise(name), matchesSearch(name, pattern: pattern) else { continue }
             guard let rv = try? fileURL.resourceValues(forKeys: keys) else { continue }
             if results.count == maxResults { truncated = true; break }
 
@@ -386,7 +391,8 @@ final class FileExplorerModel {
                 size: Int64(rv.fileSize ?? 0),
                 isDirectory: rv.isDirectory ?? false,
                 relativePath: relativePath,
-                creationDate: rv.creationDate ?? .distantPast
+                creationDate: rv.creationDate ?? .distantPast,
+                isHidden: name.hasPrefix(".") || rv.isHidden == true
             ))
         }
         return (results, truncated)

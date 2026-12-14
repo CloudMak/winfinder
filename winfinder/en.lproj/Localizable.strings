@@ -118,3 +118,12 @@
 "Size All Columns to Fit" = "Size All Columns to Fit";
 "Reset Columns" = "Reset Columns";
 "Document" = "Document";
+/* Settings: Finder integration */
+"When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler." = "When enabled, folders opened from other apps open in Win Finder. Turning it off sets Finder back as the handler.";
+"Open Finder windows in Win Finder" = "Open Finder windows in Win Finder";
+"Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation)." = "Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in Win Finder. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation).";
+
+/* Hidden files */
+"Show Hidden Files" = "Show Hidden Files";
+"View" = "View";
+"Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu)." = "Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu).";

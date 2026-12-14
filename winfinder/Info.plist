@@ -18,6 +18,8 @@
     <true/>
     <key>SUScheduledCheckInterval</key>
     <integer>3600</integer>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Win Finder controls Finder to open its new windows in Win Finder instead. You can turn this off in Win Finder Settings.</string>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>

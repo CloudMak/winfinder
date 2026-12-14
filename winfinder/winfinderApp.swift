@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
         NSUpdateDynamicServices()
+        FinderInterceptor.shared.applySetting()
 
         if UserDefaults.standard.bool(forKey: "winfinder.useAsDefaultFolderHandler"),
            let bundleID = Bundle.main.bundleIdentifier {
@@ -67,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if url.scheme == "winfinder" {
                 handleSchemeURL(url)
             } else if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true {
-                navigate(to: url.path)
+                RevealRouter.shared.request(path: url.path)
                 break
             }
         }
@@ -82,15 +83,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
               let path = components.queryItems?.first(where: { $0.name == "path" })?.value,
               !path.isEmpty
         else { return }
-        navigate(to: path)
-        if let selectPath = components.queryItems?.first(where: { $0.name == "select" })?.value,
-           !selectPath.isEmpty {
-            NotificationCenter.default.post(name: .selectFile, object: selectPath)
-        }
-    }
-
-    private func navigate(to path: String) {
-        NotificationCenter.default.post(name: .navigateToPath, object: path)
+        let selectPath = components.queryItems?.first(where: { $0.name == "select" })?.value
+        RevealRouter.shared.request(
+            path: path,
+            select: (selectPath?.isEmpty ?? true) ? nil : selectPath
+        )
     }
 }
 
@@ -99,6 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 @main
 struct winfinderApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @AppStorage(HiddenFiles.key) private var showHiddenFiles = false
 
     var body: some Scene {
         WindowGroup {
@@ -131,6 +129,12 @@ struct winfinderApp: App {
                     NotificationCenter.default.post(name: .navigateForward, object: nil)
                 }
                 .keyboardShortcut(.rightArrow, modifiers: .option)
+                Divider()
+                Toggle("Show Hidden Files", isOn: Binding(
+                    get: { showHiddenFiles },
+                    set: { showHiddenFiles = $0; HiddenFiles.set(shown: $0) }
+                ))
+                .keyboardShortcut(".", modifiers: [.command, .shift])
             }
             CommandGroup(after: .newItem) {
                 Button("New Folder") {
