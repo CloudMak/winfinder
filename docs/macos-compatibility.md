@@ -11,9 +11,9 @@ Previously published DMGs are not changed by this fix. Issue #2 reports that v0.
 3. Check the exported app (and again the app inside the final DMG):
 
 ```sh
-/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' 'Win Finder.app/Contents/Info.plist'
-xcrun vtool -show-build 'Win Finder.app/Contents/MacOS/Win Finder'
-lipo -archs 'Win Finder.app/Contents/MacOS/Win Finder'
+/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' 'FolderNavigator.app/Contents/Info.plist'
+xcrun vtool -show-build 'FolderNavigator.app/Contents/MacOS/FolderNavigator'
+lipo -archs 'FolderNavigator.app/Contents/MacOS/FolderNavigator'
 ```
 
 The plist minimum and Mach-O `minos` for both architectures must be 14.0. The SDK version may be newer. Inspect embedded frameworks as well to ensure none requires a newer OS.

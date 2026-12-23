@@ -3,44 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Win Finder — Windows Explorer for macOS</title>
-<meta name="description" content="Win Finder is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
-<link rel="canonical" href="https://skimmenthal13.github.io/winfinder/">
-<link rel="icon" type="image/png" sizes="1024x1024" href="https://skimmenthal13.github.io/winfinder/icon.png">
+<title>FolderNavigator — Windows Explorer for macOS</title>
+<meta name="description" content="FolderNavigator is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
+<link rel="canonical" href="https://cloudmak.github.io/winfinder/">
+<link rel="icon" type="image/png" sizes="1024x1024" href="https://cloudmak.github.io/winfinder/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Win Finder">
-<meta property="og:title" content="Win Finder — Windows Explorer for macOS">
-<meta property="og:description" content="Win Finder is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
-<meta property="og:url" content="https://skimmenthal13.github.io/winfinder/">
-<meta property="og:image" content="https://skimmenthal13.github.io/winfinder/screenshot.png">
+<meta property="og:site_name" content="FolderNavigator">
+<meta property="og:title" content="FolderNavigator — Windows Explorer for macOS">
+<meta property="og:description" content="FolderNavigator is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
+<meta property="og:url" content="https://cloudmak.github.io/winfinder/">
+<meta property="og:image" content="https://cloudmak.github.io/winfinder/screenshot.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1276">
 <meta property="og:image:height" content="952">
-<meta property="og:image:alt" content="Win Finder screenshot">
+<meta property="og:image:alt" content="FolderNavigator screenshot">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Win Finder — Windows Explorer for macOS">
-<meta name="twitter:description" content="Win Finder is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
-<meta name="twitter:image" content="https://skimmenthal13.github.io/winfinder/screenshot.png">
-<meta name="twitter:image:alt" content="Win Finder screenshot">
+<meta name="twitter:title" content="FolderNavigator — Windows Explorer for macOS">
+<meta name="twitter:description" content="FolderNavigator is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.">
+<meta name="twitter:image" content="https://cloudmak.github.io/winfinder/screenshot.png">
+<meta name="twitter:image:alt" content="FolderNavigator screenshot">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Win Finder",
-  "url": "https://skimmenthal13.github.io/winfinder/",
-  "description": "Win Finder is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.",
+  "name": "FolderNavigator",
+  "url": "https://cloudmak.github.io/winfinder/",
+  "description": "FolderNavigator is a free, open-source file manager for macOS 14 and later, with Windows-style navigation, recursive search, keyboard shortcuts and extensions.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 14 Sonoma or later",
   "softwareVersion": "0.3.0",
   "isAccessibleForFree": true,
-  "license": "https://github.com/Skimmenthal13/winfinder/blob/main/LICENSE",
-  "downloadUrl": "https://github.com/Skimmenthal13/winfinder/releases/download/v0.3.0/WinFinder-v0.3.0.dmg",
-  "image": "https://skimmenthal13.github.io/winfinder/icon.png",
-  "screenshot": "https://skimmenthal13.github.io/winfinder/screenshot.png",
+  "license": "https://github.com/CloudMak/winfinder/blob/main/LICENSE",
+  "image": "https://cloudmak.github.io/winfinder/icon.png",
+  "screenshot": "https://cloudmak.github.io/winfinder/screenshot.png",
   "author": {
     "@type": "Person",
-    "name": "Vincenzo Schimmenti",
-    "url": "https://github.com/Skimmenthal13"
+    "name": "Maksim Rudnev",
+    "url": "https://github.com/CloudMak"
   }
 }
 </script>
@@ -91,11 +90,11 @@
 <body>
 
 <nav>
-  <div class="nav-logo"><img src="icon.png" alt="Win Finder icon" style="width:28px;height:28px;border-radius:6px;"> Win Finder</div>
+  <div class="nav-logo"><img src="icon.png" alt="FolderNavigator icon" style="width:28px;height:28px;border-radius:6px;"> FolderNavigator</div>
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#extensions">Extensions</a>
-    <a href="https://github.com/Skimmenthal13/winfinder">GitHub</a>
+    <a href="https://github.com/CloudMak/winfinder">GitHub</a>
   </div>
 </nav>
 
@@ -104,16 +103,16 @@
   <h1>Windows Explorer<br>for <span>macOS</span></h1>
   <p>A native file manager for Mac that feels like home — for anyone who switched from Windows.</p>
   <div class="hero-actions">
-    <a href="https://github.com/Skimmenthal13/winfinder/releases/download/v0.3.0/WinFinder-v0.3.0.dmg" class="btn-primary">⬇ Download for Mac</a>
-    <a href="https://github.com/Skimmenthal13/winfinder" class="btn-secondary">View on GitHub →</a>
+    <a href="#install" class="btn-primary">Build from source</a>
+    <a href="https://github.com/CloudMak/winfinder" class="btn-secondary">View on GitHub →</a>
   </div>
-  <p class="hero-note">Version 0.3.0 · macOS 14 Sonoma or later · Apple Silicon and Intel · Developer ID signed · Notarized by Apple.</p>
-  <p class="hero-note">Free and open source · MIT License · <a href="#install" style="color:#888;text-decoration:underline;">First launch instructions ↓</a></p>
+  <p class="hero-note">Version 0.3.0 · macOS 14 Sonoma or later · Apple Silicon and Intel.</p>
+  <p class="hero-note">Free and open source · MIT License · <a href="#install" style="color:#888;text-decoration:underline;">Installation ↓</a></p>
 </section>
 
 <section class="screenshot-section">
   <div class="screenshot-wrapper">
-    <img src="screenshot.png" alt="Win Finder screenshot" />
+    <img src="screenshot.png" alt="FolderNavigator screenshot" />
   </div>
 </section>
 
@@ -133,7 +132,7 @@
 
 <section class="extensions" id="extensions">
   <h2>Extensible by design</h2>
-  <p>Any app can add actions to Win Finder's right-click menu — no SDK, no approval process. Just a JSON file.</p>
+  <p>Any app can add actions to FolderNavigator's right-click menu — no SDK, no approval process. Just a JSON file.</p>
   <div class="code-block">
     <span class="punct">{</span><br>
     &nbsp;&nbsp;<span class="key">"name"</span><span class="punct">:</span> <span class="string">"Git"</span><span class="punct">,</span><br>
@@ -148,29 +147,28 @@
 
 <section style="max-width:600px;margin:0 auto;padding:3rem 2rem;text-align:center;">
   <h2 style="font-size:22px;font-weight:600;color:#fff;margin-bottom:1rem;" id="install">Installation</h2>
-  <p style="color:#888;font-size:15px;margin-bottom:1.5rem;">Download the DMG, open it, and drag Win Finder to your Applications folder. That's it.</p>
+  <p style="color:#888;font-size:15px;margin-bottom:1.5rem;">There is no packaged release yet. Build the app with Xcode:</p>
   <div style="background:#111;border:0.5px solid #2a2a2a;border-radius:10px;padding:1.5rem;text-align:left;">
     <ol style="color:#ccc;font-size:14px;line-height:2;padding-left:1.25rem;">
-      <li>Download the DMG</li>
-      <li>Open it and drag <strong style="color:#fff;">Win Finder.app</strong> to your <strong style="color:#fff;">Applications</strong> folder</li>
-      <li>Double-click to launch</li>
+      <li>Clone <a href="https://github.com/CloudMak/winfinder" style="text-decoration:underline;">the repository</a></li>
+      <li>Open <strong style="color:#fff;">FolderNavigator.xcodeproj</strong> in Xcode</li>
+      <li>Press Cmd+R to build and run</li>
     </ol>
   </div>
-  <p style="color:#555;font-size:12px;margin-top:1rem;">Win Finder is notarized by Apple — no security warnings, no extra steps.</p>
 </section>
 <div class="languages">🇬🇧 🇮🇹 🇩🇪 🇪🇸 🇨🇳 🇲🇬</div>
 
 <footer>
   <div class="footer-links">
-    <a href="https://github.com/Skimmenthal13/winfinder">GitHub</a>
-    <a href="https://github.com/Skimmenthal13/winfinder/releases">Releases</a>
-    <a href="https://github.com/Skimmenthal13/winfinder/issues">Issues</a>
-    <a href="https://github.com/Skimmenthal13/winfinder/blob/main/README.md">Docs</a>
+    <a href="https://github.com/CloudMak/winfinder">GitHub</a>
+    <a href="https://github.com/CloudMak/winfinder/releases">Releases</a>
+    <a href="https://github.com/CloudMak/winfinder/issues">Issues</a>
+    <a href="https://github.com/CloudMak/winfinder/blob/main/README.md">Docs</a>
 	<a href="privacy-policy.html">Privacy Policy</a>
 	<a href="terms-of-service.html">Terms of Service</a>
-	<a href="https://github.com/Skimmenthal13/winfinder/security/policy">Security Policy</a>
+	<a href="https://github.com/CloudMak/winfinder/security/policy">Security Policy</a>
   </div>
-  <div>Built by <a href="https://github.com/Skimmenthal13">@Skimmenthal13</a> · MIT License</div>
+  <div>By <a href="https://github.com/CloudMak">Maksim Rudnev</a> · Based on <a href="https://github.com/Skimmenthal13/winfinder">Win Finder</a> by Vincenzo Schimmenti · MIT License</div>
 </footer>
 
 </body>

@@ -2,4 +2,4 @@
 release-artifacts/
 
 # Private release guide contains credentials
-docs/WinFinder_Release_Guide_v2.pages
+docs/*_Release_Guide_v2.pages

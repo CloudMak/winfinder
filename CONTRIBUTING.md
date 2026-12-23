@@ -1,13 +1,13 @@
-# Contributing to Win Finder
+# Contributing to FolderNavigator
 
-Thank you for your interest in contributing! Win Finder is built for people who switched from Windows to Mac and find Finder's UX frustrating. The best contributions come from people who actually feel that friction.
+Thank you for your interest in contributing! FolderNavigator is built for people who switched from Windows to Mac and find Finder's UX frustrating. The best contributions come from people who actually feel that friction.
 
 ## Ways to Contribute
 
 ### Report a bug
-Open an [issue](https://github.com/Skimmenthal13/winfinder/issues) and include:
+Open an [issue](https://github.com/CloudMak/winfinder/issues) and include:
 - macOS version and chip (Apple Silicon or Intel)
-- Win Finder version
+- FolderNavigator version
 - Steps to reproduce
 - What you expected vs what happened
 
@@ -34,7 +34,7 @@ If you're contributing a ready-made extension (JSON action file), consider openi
 
 ## Translations
 
-Win Finder currently supports English, Italian, German, Spanish, Simplified Chinese, and Malagasy. If you want to add or improve a translation, edit the relevant `.lproj` strings file and open a PR.
+FolderNavigator currently supports English, Italian, German, Spanish, Simplified Chinese, and Malagasy. If you want to add or improve a translation, edit the relevant `.lproj` strings file and open a PR.
 
 ## What Gets Merged
 

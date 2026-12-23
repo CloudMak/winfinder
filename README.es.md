@@ -1,10 +1,12 @@
-# Win Finder
+# FolderNavigator
 
 Un gestor de archivos para macOS que se siente como en casa — para quienes vienen de Windows.
 
 🇬🇧 [English](README.md) &nbsp; 🇮🇹 [Italiano](README.it.md) &nbsp; 🇩🇪 [Deutsch](README.de.md) &nbsp; 🇪🇸 Español &nbsp; 🇨🇳 [中文](README.zh.md) &nbsp; [🇲🇬 Malagasy ❤️](README.mg.md)
 
-![Win Finder screenshot](docs/screenshot.png)
+> FolderNavigator es un fork de [Win Finder](https://github.com/Skimmenthal13/winfinder), de [Vincenzo Schimmenti](https://github.com/Skimmenthal13).
+
+![FolderNavigator screenshot](docs/screenshot.png)
 
 ## Novedades de la versión 0.3.0
 
@@ -16,13 +18,13 @@ Un gestor de archivos para macOS que se siente como en casa — para quienes vie
 - **Búsqueda y ordenación** — las búsquedas activas se actualizan cuando cambian los archivos, se cancelan las búsquedas obsoletas y aparece un aviso al superar 500 coincidencias. Se mantiene la ordenación al actualizar y buscar, con las carpetas primero; se eliminan las selecciones obsoletas tras navegar o borrar.
 - **Extensiones y controles de calidad** — mejor gestión de rutas en los comandos de extensiones, 17 pruebas de regresión y comprobaciones automáticas de compatibilidad de compilaciones universales.
 
-[Descarga la 0.3.0 y consulta las notas de la versión](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0). La aplicación y el DMG están firmados con Developer ID y notarizados por Apple. Se han verificado la versión mínima del sistema y ambas arquitecturas; siguen pendientes las pruebas directas en macOS 14/15 y la confirmación del autor de la issue.
+La versión 0.3.0 se publicó como Win Finder: [notas de la versión](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0). FolderNavigator todavía no tiene un paquete publicado: compílalo desde el código fuente.
 
-## ¿Por qué Win Finder?
+## ¿Por qué FolderNavigator?
 
 macOS es un gran sistema operativo. Pero si pasaste años en Windows, el Finder te parecerá incorrecto de formas difíciles de explicar: sin barra de ruta editable, sin búsqueda inline, sin "Nuevo archivo" con clic derecho, Supr no elimina. Pequeñas cosas que acumulan fricción constante.
 
-Win Finder lo soluciona. Es un gestor de archivos nativo para macOS construido alrededor de los flujos de trabajo que los usuarios de Windows ya conocen.
+FolderNavigator lo soluciona. Es un gestor de archivos nativo para macOS construido alrededor de los flujos de trabajo que los usuarios de Windows ya conocen.
 
 ## Características
 
@@ -35,16 +37,16 @@ Win Finder lo soluciona. Es un gestor de archivos nativo para macOS construido a
 - **Menú contextual (clic derecho)** — Abrir, Abrir con, Copiar, Cortar, Pegar, Renombrar, Comprimir en ZIP, Nueva carpeta, Nuevo archivo, AirDrop, Eliminar.
 - **Atajos de teclado** — `Supr` mueve a la Papelera, `Shift+Supr` elimina permanentemente con confirmación, `Cmd+C` / `Cmd+V` copia y pega archivos.
 - **Type-to-select** — pulsa una letra para saltar al primer archivo que empiece por esa letra. Pulsa de nuevo para recorrer coincidencias.
-- **Arrastrar y soltar** — entre dos ventanas de Win Finder y hacia/desde la barra lateral. Mantener `Cmd` al arrastrar copia en lugar de mover.
+- **Arrastrar y soltar** — entre dos ventanas de FolderNavigator y hacia/desde la barra lateral. Mantener `Cmd` al arrastrar copia en lugar de mover.
 - **Selección múltiple** — `Shift+clic` para seleccionar un rango, `Cmd+clic` para alternar elementos individuales.
 - **AirDrop** desde el clic derecho — comparte cualquier archivo directamente sin abrir el Finder.
 - **Monitoreo del sistema de archivos en tiempo real** — la lista se actualiza automáticamente cuando los archivos cambian en disco.
-- **Sistema de extensiones** — añade acciones personalizadas al menú contextual mediante archivos JSON. Soporta submenús anidados, separadores, iconos personalizados y filtrado por contexto. Gestiona todo desde **Win Finder → Gestionar extensiones**.
+- **Sistema de extensiones** — añade acciones personalizadas al menú contextual mediante archivos JSON. Soporta submenús anidados, separadores, iconos personalizados y filtrado por contexto. Gestiona todo desde **FolderNavigator → Gestionar extensiones**.
 - **Multiidioma** — disponible en inglés 🇬🇧, italiano 🇮🇹, alemán 🇩🇪, español 🇪🇸, chino simplificado 🇨🇳 y malgache 🇲🇬 ❤️. El idioma de la interfaz sigue automáticamente el idioma del sistema.
 
 ## Sistema de extensiones
 
-Cualquier app puede integrarse con Win Finder creando una carpeta en `~/.config/winfinder/actions/` con un archivo `action.json` y un `icon.png` opcional.
+Cualquier app puede integrarse con FolderNavigator creando una carpeta en `~/.config/foldernavigator/actions/` con un archivo `action.json` y un `icon.png` opcional.
 
 **Campos:**
 - `name` — etiqueta mostrada en el menú
@@ -66,16 +68,16 @@ Cualquier app puede integrarse con Win Finder creando una carpeta en `~/.config/
 ### Compilar desde el código fuente
 
 ```bash
-git clone https://github.com/Skimmenthal13/winfinder.git
+git clone https://github.com/CloudMak/winfinder.git
 cd winfinder
-open winfinder.xcodeproj
+open FolderNavigator.xcodeproj
 ```
 
 Luego pulsa `Cmd+R` en Xcode para compilar y ejecutar.
 
 ## Contribuir
 
-Win Finder es open source y acepta contribuciones. Si cambiaste de Windows y algo no se siente bien, abre un issue.
+FolderNavigator es open source y acepta contribuciones. Si cambiaste de Windows y algo no se siente bien, abre un issue.
 
 1. Haz fork del repositorio
 2. Crea una rama (`git checkout -b feature/tu-feature`)
@@ -88,12 +90,12 @@ Iconos de tipo de archivo de [file-icon-vectors](https://github.com/dmhendricks/
 
 ## Licencia
 
-MIT — haz lo que quieras con esto.
+MIT — consulta [LICENSE](LICENSE).
 
 ---
 
-Creado por [@Skimmenthal13](https://github.com/Skimmenthal13) — un refugiado de Windows que se cansó de luchar con el Finder.
+Autor: [Maksim Rudnev](https://github.com/CloudMak). Basado en [Win Finder](https://github.com/Skimmenthal13/winfinder), de [Vincenzo Schimmenti](https://github.com/Skimmenthal13).
 
 ## Legal
-- [Política de Privacidad](https://skimmenthal13.github.io/winfinder/privacy-policy.html)
-- [Términos de Servicio](https://skimmenthal13.github.io/winfinder/terms-of-service.html)
+- [Política de Privacidad](https://cloudmak.github.io/winfinder/privacy-policy.html)
+- [Términos de Servicio](https://cloudmak.github.io/winfinder/terms-of-service.html)
