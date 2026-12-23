@@ -1,10 +1,12 @@
-# Win Finder
+# FolderNavigator
 
 一款让你有家的感觉的 macOS 文件管理器 — 专为从 Windows 转来的用户打造。
 
 🇬🇧 [English](README.md) &nbsp; 🇮🇹 [Italiano](README.it.md) &nbsp; 🇩🇪 [Deutsch](README.de.md) &nbsp; 🇪🇸 [Español](README.es.md) &nbsp; 🇨🇳 中文 &nbsp; [🇲🇬 Malagasy ❤️](README.mg.md)
 
-![Win Finder screenshot](docs/screenshot.png)
+> FolderNavigator 是 [Vincenzo Schimmenti](https://github.com/Skimmenthal13) 的 [Win Finder](https://github.com/Skimmenthal13/winfinder) 的分支项目。
+
+![FolderNavigator screenshot](docs/screenshot.png)
 
 ## 0.3.0 版本更新
 
@@ -16,13 +18,13 @@
 - **搜索与排序** — 文件变化时自动刷新当前搜索，取消过时搜索，超过 500 个匹配项时显示提示。刷新和搜索后保留排序，文件夹始终置顶；导航或删除后清除失效的选择。
 - **扩展与质量检查** — 改进扩展命令中的文件路径处理，新增 17 项回归测试和通用构建兼容性自动检查。
 
-[下载 0.3.0 并查看发行说明](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0)。应用和 DMG 均已使用 Developer ID 签名并通过 Apple 公证。已检查最低系统版本及两种架构；macOS 14/15 上的直接运行测试及 issue 报告者的确认仍待完成。
+0.3.0 版本以 Win Finder 名称发布：[发行说明](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0)。FolderNavigator 尚无打包版本，请从源码构建。
 
-## 为什么选择 Win Finder？
+## 为什么选择 FolderNavigator？
 
 macOS 是一个优秀的操作系统。但如果你在 Windows 上工作了多年，Finder 会让你感到不对劲，这种感觉难以言表：没有可编辑的路径栏，没有内联搜索，右键没有"新建文件"，Delete 键不删除文件。这些小问题累积起来造成持续的摩擦。
 
-Win Finder 解决了这些问题。它是一款原生 macOS 文件管理器，围绕 Windows 用户已经熟悉的工作流程构建。
+FolderNavigator 解决了这些问题。它是一款原生 macOS 文件管理器，围绕 Windows 用户已经熟悉的工作流程构建。
 
 ## 功能特性
 
@@ -35,16 +37,16 @@ Win Finder 解决了这些问题。它是一款原生 macOS 文件管理器，�
 - **右键上下文菜单** — 打开、打开方式、复制、剪切、粘贴、重命名、压缩为 ZIP、新建文件夹、新建文件、AirDrop、删除。
 - **键盘快捷键** — `Delete` 移至废纸篓，`Shift+Delete` 永久删除（需确认），`Cmd+C` / `Cmd+V` 复制粘贴文件。
 - **按键选择** — 按字母键跳转到以该字母开头的第一个文件。再次按键循环匹配项。
-- **拖放** — 在两个 Win Finder 窗口之间，以及与侧边栏之间。拖动时按住 `Cmd` 为复制而非移动。
+- **拖放** — 在两个 FolderNavigator 窗口之间，以及与侧边栏之间。拖动时按住 `Cmd` 为复制而非移动。
 - **多选** — `Shift+点击` 范围选择，`Cmd+点击` 切换单个项目。
 - **AirDrop** 右键菜单 — 无需打开 Finder 直接共享文件。
 - **实时文件系统监控** — 磁盘上文件变化时列表自动更新。
-- **扩展系统** — 通过 JSON 文件向右键菜单添加自定义操作。支持嵌套子菜单、分隔符、自定义图标和上下文过滤。通过 **Win Finder → 管理扩展** 管理一切。
+- **扩展系统** — 通过 JSON 文件向右键菜单添加自定义操作。支持嵌套子菜单、分隔符、自定义图标和上下文过滤。通过 **FolderNavigator → 管理扩展** 管理一切。
 - **多语言** — 支持英语 🇬🇧、意大利语 🇮🇹、德语 🇩🇪、西班牙语 🇪🇸、简体中文 🇨🇳 和马达加斯加语 🇲🇬 ❤️。界面语言自动跟随系统语言。
 
 ## 扩展系统
 
-任何应用程序都可以通过在 `~/.config/winfinder/actions/` 中创建包含 `action.json` 文件和可选 `icon.png` 的文件夹来与 Win Finder 集成。
+任何应用程序都可以通过在 `~/.config/foldernavigator/actions/` 中创建包含 `action.json` 文件和可选 `icon.png` 的文件夹来与 FolderNavigator 集成。
 
 **字段说明：**
 - `name` — 菜单中显示的标签
@@ -66,16 +68,16 @@ Win Finder 解决了这些问题。它是一款原生 macOS 文件管理器，�
 ### 从源码构建
 
 ```bash
-git clone https://github.com/Skimmenthal13/winfinder.git
+git clone https://github.com/CloudMak/winfinder.git
 cd winfinder
-open winfinder.xcodeproj
+open FolderNavigator.xcodeproj
 ```
 
 然后在 Xcode 中按 `Cmd+R` 构建并运行。
 
 ## 贡献
 
-Win Finder 是开源项目，欢迎贡献。如果你从 Windows 切换过来，发现有什么不对劲，请开一个 issue。
+FolderNavigator 是开源项目，欢迎贡献。如果你从 Windows 切换过来，发现有什么不对劲，请开一个 issue。
 
 1. Fork 仓库
 2. 创建分支（`git checkout -b feature/你的功能`）
@@ -88,12 +90,12 @@ Win Finder 是开源项目，欢迎贡献。如果你从 Windows 切换过来，
 
 ## 许可证
 
-MIT — 随便用。
+MIT — 参见 [LICENSE](LICENSE)。
 
 ---
 
-由 [@Skimmenthal13](https://github.com/Skimmenthal13) 构建 — 一个厌倦了与 Finder 抗争的 Windows 难民。
+作者：[Maksim Rudnev](https://github.com/CloudMak)。基于 [Vincenzo Schimmenti](https://github.com/Skimmenthal13) 的 [Win Finder](https://github.com/Skimmenthal13/winfinder)。
 
 ## 法律信息
-- [隐私政策](https://skimmenthal13.github.io/winfinder/privacy-policy.html)
-- [服务条款](https://skimmenthal13.github.io/winfinder/terms-of-service.html)
+- [隐私政策](https://cloudmak.github.io/winfinder/privacy-policy.html)
+- [服务条款](https://cloudmak.github.io/winfinder/terms-of-service.html)

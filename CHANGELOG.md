@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Renamed the app from Win Finder to FolderNavigator, now maintained by Maksim Rudnev.
+  Based on Win Finder by Vincenzo Schimmenti; releases up to 0.3.0 below are Win Finder's.
+- New bundle ID `io.github.cloudmak.foldernavigator`, URL scheme `foldernavigator://`
+  and actions folder `~/.config/foldernavigator/actions`. Settings and actions are
+  copied from Win Finder on first launch.
+- Automatic updates are off until FolderNavigator has its own update feed.
+
 ## 0.3.0 — 2026-09-23 (build 11)
 
 ### Compatibility

@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-Win Finder is an open source project built for people who switched from Windows to Mac and want a more familiar file management experience. We welcome contributors from all backgrounds and experience levels.
+FolderNavigator is an open source project built for people who switched from Windows to Mac and want a more familiar file management experience. We welcome contributors from all backgrounds and experience levels.
 
 We pledge to make participation in this project a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
 

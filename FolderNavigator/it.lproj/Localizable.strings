@@ -1,0 +1,129 @@
+/* App menu */
+"Check for Updates…" = "Controlla aggiornamenti…";
+
+/* General */
+"Cancel" = "Annulla";
+"Create" = "Crea";
+"Save" = "Salva";
+"Remove" = "Rimuovi";
+"Close" = "Chiudi";
+"Edit" = "Modifica";
+"Delete" = "Elimina";
+"Rename" = "Rinomina";
+"Path" = "Percorso";
+"Search" = "Cerca";
+"Choose…" = "Scegli…";
+"Choose Icon" = "Scegli icona";
+
+/* File list columns */
+"Name" = "Nome";
+"Date Modified" = "Data modifica";
+"Size" = "Dimensione";
+
+/* Status bar */
+"%lld items" = "%lld elementi";
+"%lld selected" = "%lld selezionati";
+
+/* Context menu */
+"Open" = "Apri";
+"Open With…" = "Apri con…";
+"AirDrop" = "AirDrop";
+"Copy" = "Copia";
+"Cut" = "Taglia";
+"Paste" = "Incolla";
+"Compress to ZIP" = "Comprimi in ZIP";
+"New Folder" = "Nuova cartella";
+"New File" = "Nuovo file";
+
+/* Alerts and prompts */
+"Move %@ to Trash?" = "Spostare %@ nel cestino?";
+"Move to Trash" = "Sposta nel cestino";
+"New name for \"%@\":" = "Nuovo nome per \"%@\":";
+"Folder name:" = "Nome della cartella:";
+"Untitled.txt" = "Senza titolo.txt";
+"File name:" = "Nome del file:";
+
+/* Extensions manager */
+"Extensions" = "Estensioni";
+"No extensions" = "Nessuna estensione";
+"Add JSON files to\n~/.config/foldernavigator/actions/" = "Aggiungi file JSON in\n~/.config/foldernavigator/actions/";
+"Folder" = "Cartella";
+"JSON File" = "File JSON";
+"New Extension" = "Nuova estensione";
+"Edit Extension" = "Modifica estensione";
+"Open Folder" = "Apri cartella";
+"Delete \"%@\"?" = "Eliminare \"%@\"?";
+"Manage Extensions…" = "Gestisci estensioni…";
+
+/* Extension form */
+"Action type" = "Tipo azione";
+"Icon" = "Icona";
+"Select at least one context." = "Seleziona almeno un context.";
+"Menu items" = "Voci menu";
+"Add item" = "Aggiungi voce";
+"Item name" = "Nome voce";
+"Command {file}" = "Comando {file}";
+"Submenu name" = "Nome sottomenu";
+"Add child item" = "Aggiungi voce figlia";
+"Change icon" = "Cambia icona";
+"Remove icon" = "Rimuovi icona";
+"Choose icon" = "Scegli icona";
+"E.g. Open with TextEdit" = "Es. Apri con TextEdit";
+"pdf, txt, * (all)" = "pdf, txt, * (tutti)";
+"Context" = "Context";
+"File" = "File";
+"Background" = "Background";
+
+/* Menu node types */
+"Command" = "Comando";
+"Separator" = "Separatore";
+"Submenu" = "Sottomenu";
+
+/* Model errors */
+"Enter a command or at least one submenu item." = "Inserisci un comando o almeno una voce sottomenu.";
+
+/* Keyboard shortcuts panel */
+"Keyboard Shortcuts" = "Scorciatoie da tastiera";
+"Navigation" = "Navigazione";
+"Files and Folders" = "File e cartelle";
+"Back" = "Indietro";
+"Forward" = "Avanti";
+"New Window" = "Nuova finestra";
+"General" = "Generale";
+"Delete Permanently" = "Elimina definitivamente";
+"Settings" = "Impostazioni";
+
+/* File operation errors */
+"Operation failed" = "Operazione non riuscita";
+
+/* Compression */
+"Archive" = "Archivio";
+"Creating archive…" = "Creazione archivio…";
+"Archive creation failed." = "Creazione archivio non riuscita.";
+"Cannot archive files outside the current folder." = "Impossibile archiviare file esterni alla cartella corrente.";
+
+/* Transfers and search */
+"Transferring %lld of %lld" = "Trasferimento %lld di %lld";
+"First 500 results — refine your search" = "Primi 500 risultati — affina la ricerca";
+"Cannot transfer a folder into itself." = "Impossibile trasferire una cartella al suo interno.";
+"These files are already being moved." = "Questi file sono già in fase di spostamento.";
+
+/* Sidebar folder tree */
+"Folders" = "Cartelle";
+
+/* File list columns (extra) */
+"Type" = "Tipo";
+"Date Created" = "Data creazione";
+"Size Column to Fit" = "Adatta colonna";
+"Size All Columns to Fit" = "Adatta tutte le colonne";
+"Reset Columns" = "Ripristina colonne";
+"Document" = "Documento";
+/* Settings: Finder integration */
+"When enabled, folders opened from other apps open in FolderNavigator. Turning it off sets Finder back as the handler." = "Se attivo, le cartelle aperte da altre app si aprono in FolderNavigator. Disattivandolo, Finder torna a essere l'app predefinita.";
+"Open Finder windows in FolderNavigator" = "Apri le finestre del Finder in FolderNavigator";
+"Catches \"Show in Finder\" from apps such as Chrome: a new Finder window is closed and its folder opens in FolderNavigator. Hold Option to keep a window in Finder. Requires permission to control Finder (System Settings → Privacy & Security → Automation)." = "Intercetta \"Mostra nel Finder\" di app come Chrome: la nuova finestra del Finder viene chiusa e la cartella si apre in FolderNavigator. Tieni premuto Opzione per lasciarla nel Finder. Richiede il permesso di controllare il Finder (Impostazioni di Sistema → Privacy e sicurezza → Automazione).";
+
+/* Hidden files */
+"Show Hidden Files" = "Mostra file nascosti";
+"View" = "Vista";
+"Shows files and folders whose names start with a dot, and other hidden items. Shortcut: Cmd+Shift+. (View menu)." = "Mostra file e cartelle il cui nome inizia con un punto e gli altri elementi nascosti. Scorciatoia: Cmd+Maiusc+. (menu Vista).";

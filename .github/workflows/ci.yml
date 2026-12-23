@@ -20,17 +20,17 @@ jobs:
         run: xcodebuild -version
       - name: Unit and file operation tests
         run: >-
-          xcodebuild -project winfinder.xcodeproj -scheme winfinder
-          -derivedDataPath "$RUNNER_TEMP/winfinder-build"
+          xcodebuild -project FolderNavigator.xcodeproj -scheme FolderNavigator
+          -derivedDataPath "$RUNNER_TEMP/foldernavigator-build"
           -destination 'platform=macOS'
-          -resultBundlePath "$RUNNER_TEMP/winfinder-tests.xcresult"
+          -resultBundlePath "$RUNNER_TEMP/foldernavigator-tests.xcresult"
           CODE_SIGNING_ALLOWED=NO test
       - name: Universal Release build
         run: >-
-          xcodebuild -project winfinder.xcodeproj -scheme winfinder
-          -configuration Release -derivedDataPath "$RUNNER_TEMP/winfinder-build"
+          xcodebuild -project FolderNavigator.xcodeproj -scheme FolderNavigator
+          -configuration Release -derivedDataPath "$RUNNER_TEMP/foldernavigator-build"
           CODE_SIGNING_ALLOWED=NO ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
       - name: Verify minimum OS and embedded framework architectures
         run: >-
           python3 scripts/check_macos_compatibility.py
-          "$RUNNER_TEMP/winfinder-build/Build/Products/Release/Win Finder.app"
+          "$RUNNER_TEMP/foldernavigator-build/Build/Products/Release/FolderNavigator.app"

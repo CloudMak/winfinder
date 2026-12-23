@@ -1,19 +1,19 @@
 # Verification
 
-Use Xcode 26 or newer and the shared `winfinder` scheme. Tests create isolated
+Use Xcode 26 or newer and the shared `FolderNavigator` scheme. Tests create isolated
 folders in the temporary directory; they do not operate on personal documents.
 
 ```sh
-xcodebuild -project winfinder.xcodeproj -scheme winfinder \
-  -destination 'platform=macOS' -derivedDataPath /tmp/winfinder-tests \
+xcodebuild -project FolderNavigator.xcodeproj -scheme FolderNavigator \
+  -destination 'platform=macOS' -derivedDataPath /tmp/foldernavigator-tests \
   CODE_SIGNING_ALLOWED=NO test
 
-xcodebuild -project winfinder.xcodeproj -scheme winfinder \
-  -configuration Release -derivedDataPath /tmp/winfinder-tests \
+xcodebuild -project FolderNavigator.xcodeproj -scheme FolderNavigator \
+  -configuration Release -derivedDataPath /tmp/foldernavigator-tests \
   CODE_SIGNING_ALLOWED=NO ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
 
 python3 scripts/check_macos_compatibility.py \
-  '/tmp/winfinder-tests/Build/Products/Release/Win Finder.app'
+  '/tmp/foldernavigator-tests/Build/Products/Release/FolderNavigator.app'
 ```
 
 The tests cover stale selection, ordering after reload and during search,

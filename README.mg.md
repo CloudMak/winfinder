@@ -1,10 +1,12 @@
-# Win Finder
+# FolderNavigator
 
 Mpitantana rakitra ho an'ny macOS izay mahatsapa toy ny any an-trano — ho an'izay avy amin'ny Windows.
 
 🇬🇧 [English](README.md) &nbsp; 🇮🇹 [Italiano](README.it.md) &nbsp; 🇩🇪 [Deutsch](README.de.md) &nbsp; 🇪🇸 [Español](README.es.md) &nbsp; 🇨🇳 [中文](README.zh.md) &nbsp; 🇲🇬 Malagasy ❤️
 
-![Win Finder screenshot](docs/screenshot.png)
+> FolderNavigator dia fork avy amin'ny [Win Finder](https://github.com/Skimmenthal13/winfinder) nataon'i [Vincenzo Schimmenti](https://github.com/Skimmenthal13).
+
+![FolderNavigator screenshot](docs/screenshot.png)
 
 ## Vaovao amin’ny kinova 0.3.0
 
@@ -16,13 +18,13 @@ Mpitantana rakitra ho an'ny macOS izay mahatsapa toy ny any an-trano — ho an'i
 - **Fikarohana sy fandaharana** — havaozina ny fikarohana rehefa miova ny rakitra, ajanona ny fikarohana lany andro ary misy fampandrenesana rehefa mihoatra ny 500 ny valiny. Voatahiry ny filaharana rehefa manavao na mikaroka, ary ny folder no eo aloha; esorina ny safidy lany andro rehefa mifindra toerana na mamafa.
 - **Fanitarana sy fanamarinana kalitao** — nohatsaraina ny fikirakirana ny lalan’ny rakitra amin’ny baikon’ny fanitarana, nampiana fitsapana 17 hisorohana ny fiverenan’ny lesoka sy fanamarinana mandeha ho azy ho an’ny build manohana ireo maritrano roa.
 
-[Ampidino ny 0.3.0 ary vakio ny naoty momba ny famoahana](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0). Ny app sy ny DMG dia voasonia amin’ny Developer ID ary nahazo notarization avy amin’i Apple. Voamarina ny kinova farany ambany amin’ny rafitra sy ireo maritrano roa; mbola andrasana ny fitsapana mivantana amin’ny macOS 14/15 sy ny fanamafisan’ny mpanoratra ny issue.
+Ny kinova 0.3.0 dia navoaka tamin'ny anarana hoe Win Finder: [naoty momba ny famoahana](https://github.com/Skimmenthal13/winfinder/releases/tag/v0.3.0). Mbola tsy misy fonosana navoaka ho an'ny FolderNavigator — amboary avy amin'ny kaody loharano.
 
-## Nahoana Win Finder?
+## Nahoana FolderNavigator?
 
 Tsara ny macOS. Fa raha efa nandany taona tamin'ny Windows ianao, ny Finder dia hiseho ho diso amin'ny fomba sarotra azo lazaina: tsy misy bary lalan-kalam-panovana, tsy misy fikarohana inline, tsy misy "Rakitra vaovao" amin'ny kilik-kavanana, ny fafana tsy mamafa. Zavatra kely izay mitambatra mamorona fanozongozona mifandimby.
 
-Win Finder mamaha izany. Izy io dia mpitantana rakitra macOS teratany naorina manodidina ny fomba fiasa efa fantatry ny mpampiasa Windows.
+FolderNavigator mamaha izany. Izy io dia mpitantana rakitra macOS teratany naorina manodidina ny fomba fiasa efa fantatry ny mpampiasa Windows.
 
 ## Endri-javatra
 
@@ -35,16 +37,16 @@ Win Finder mamaha izany. Izy io dia mpitantana rakitra macOS teratany naorina ma
 - **Menio fifehezana kilik-kavanana** — Misokatra, Misokatra amin'ny, Adika, Tapaka, Vatsio, Ataovy anarana vaovao,压缩成ZIP, Folder vaovao, Rakitra vaovao, AirDrop, Fafao.
 - **Fanalahidy amin'ny keyboard** — `Fafana` mampifindra any amin'ny Basket, `Shift+Fafana` mamafa tsy miverina amin'ny fanamafisana, `Cmd+C` / `Cmd+V` adika sy vatsio rakitra.
 - **Safidy amin'ny kaody** — tsindrio litera iray mba hihorana any amin'ny rakitra voalohany manomboka amin'io litera io. Tsindrio indray mba hivezivezy amin'ny vokatra.
-- **Seren-tana sy alefa** — eo anelanelan'ny varavarankely Win Finder roa, ary avy amin'ny bary andaniny. Ny `Cmd` notanana mandritra ny fitaomana adika fa tsy mifindra.
+- **Seren-tana sy alefa** — eo anelanelan'ny varavarankely FolderNavigator roa, ary avy amin'ny bary andaniny. Ny `Cmd` notanana mandritra ny fitaomana adika fa tsy mifindra.
 - **Safidy maro** — `Shift+kilik` ho an'ny safidy ambaratonga, `Cmd+kilik` hanova zavatra tsirairay.
 - **AirDrop** avy amin'ny kilik-kavanana — zarao mivantana ny rakitra rehetra tsy misokatra ny Finder.
 - **Fanaraha-maso ny rafitra rakitra amin'ny fotoana tena izy** — ny lisitra mavaivay ho azy rehefa miovaova ny rakitra amin'ny disque.
-- **Rafitra fanitarana** — ampio ny hetsika custom amin'ny menio fifehezana amin'ny alalan'ny rakitra JSON. Manohana submenio mifanakatona, misaraka, ikona custom, ary fanamafisana ara-tontolon'andro. Tantano ny zavatra rehetra avy amin'ny **Win Finder → Tantano ny fanitarana**.
+- **Rafitra fanitarana** — ampio ny hetsika custom amin'ny menio fifehezana amin'ny alalan'ny rakitra JSON. Manohana submenio mifanakatona, misaraka, ikona custom, ary fanamafisana ara-tontolon'andro. Tantano ny zavatra rehetra avy amin'ny **FolderNavigator → Tantano ny fanitarana**.
 - **Amin'ny fiteny maro** — misy amin'ny anglisy 🇬🇧, italiana 🇮🇹, alemà 🇩🇪, espaniola 🇪🇸, sinoa tsotra 🇨🇳 ary malagasy 🇲🇬 ❤️. Ny fiteny an'ny interface manaraka ny fiteny an'ny rafitra ho azy.
 
 ## Rafitra fanitarana
 
-Ny app rehetra dia afaka mifandray amin'ny Win Finder amin'ny alalan'ny famoronana folder ao amin'ny `~/.config/winfinder/actions/` miaraka amin'ny rakitra `action.json` sy `icon.png` tsy voatery:
+Ny app rehetra dia afaka mifandray amin'ny FolderNavigator amin'ny alalan'ny famoronana folder ao amin'ny `~/.config/foldernavigator/actions/` miaraka amin'ny rakitra `action.json` sy `icon.png` tsy voatery:
 
 **Saha:**
 - `name` — label aseho amin'ny menio
@@ -66,16 +68,16 @@ Ny app rehetra dia afaka mifandray amin'ny Win Finder amin'ny alalan'ny famorona
 ### Amboary avy amin'ny loharano
 
 ```bash
-git clone https://github.com/Skimmenthal13/winfinder.git
+git clone https://github.com/CloudMak/winfinder.git
 cd winfinder
-open winfinder.xcodeproj
+open FolderNavigator.xcodeproj
 ```
 
 Avy eo tsindrio `Cmd+R` ao amin'ny Xcode mba hanamboarana sy hampiasana.
 
 ## Fandraisan'anjara
 
-Win Finder dia open source ary mankasitraka ny fandraisan'anjara. Raha nifindra avy amin'ny Windows ianao ary misy tsy mety, misokatra issue.
+FolderNavigator dia open source ary mankasitraka ny fandraisan'anjara. Raha nifindra avy amin'ny Windows ianao ary misy tsy mety, misokatra issue.
 
 1. Fork ny repo
 2. Mamorona sampana (`git checkout -b feature/ny-endri-javatra-anao`)
@@ -88,12 +90,12 @@ Ikona karazana rakitra avy amin'ny [file-icon-vectors](https://github.com/dmhend
 
 ## Lisansa
 
-MIT — ataovy izay tianao.
+MIT — jereo ny [LICENSE](LICENSE).
 
 ---
 
-Naorin'i [@Skimmenthal13](https://github.com/Skimmenthal13) — mpitsoa-ponenana avy amin'ny Windows izay tsy nanana antoka intsony tamin'ny Finder.
+Mpanoratra: [Maksim Rudnev](https://github.com/CloudMak). Miorina amin'ny [Win Finder](https://github.com/Skimmenthal13/winfinder) nataon'i [Vincenzo Schimmenti](https://github.com/Skimmenthal13).
 
 ## Ara-dalàna
-- [Fanamarinana ny Fiainana Manokana](https://skimmenthal13.github.io/winfinder/privacy-policy.html)
-- [Fepetra momba ny Fampiasana](https://skimmenthal13.github.io/winfinder/terms-of-service.html)
+- [Fanamarinana ny Fiainana Manokana](https://cloudmak.github.io/winfinder/privacy-policy.html)
+- [Fepetra momba ny Fampiasana](https://cloudmak.github.io/winfinder/terms-of-service.html)
